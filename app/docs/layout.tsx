@@ -4,6 +4,7 @@ import { baseOptions } from '@/lib/layout.shared';
 import { DOCS_CLI_VERSION } from '@/lib/docs-version';
 
 import { AIChat } from "@/components/ai-chat";
+import { Footer } from '@/components/Footer';
 
 export default function Layout({ children }: LayoutProps<'/docs'>) {
   return (
@@ -22,6 +23,9 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
       >
         {children}
       </DocsLayout>
+      <div className="site">
+        <Footer />
+      </div>
       <AIChat />
     </>
   );
