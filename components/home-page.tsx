@@ -60,8 +60,8 @@ export default function HomePage() {
     <StudioHero/>
 
     <section className="programs wrap" aria-labelledby="startup-programs">
-      <div className="program-heading"><h2 id="startup-programs">Startup programs supporting Supercharge</h2><Link href="/donate">Support the project <ArrowUpRight size={13}/></Link></div>
-      <div className="program-logos">{startupPrograms.map(item => <a href={item.href} key={item.name} aria-label={`${item.name} — ${item.note}`}><img src={item.logo} alt="" className={item.wordmark ? 'wordmark' : ''}/>{!item.wordmark && <strong>{item.name}</strong>}<small>{item.note}</small></a>)}<a href="https://e2b.dev/startups" aria-label="E2B Startup Program"><img className="e2b-badge" src="/e2b/startup_badge-nameplate-outline-white.svg" alt="E2B Startup Program"/></a></div>
+      <div className="program-heading"><h2 id="startup-programs">AI tools and credits provided by</h2><Link href="/donate">Support the project <ArrowUpRight size={13}/></Link></div>
+      <div className="program-logos">{startupPrograms.map(item => <a href={item.href} key={item.name} rel="sponsored" aria-label={`${item.name} — ${item.note}`}><img src={item.logo} alt="" className={item.wordmark ? 'wordmark' : ''}/>{!item.wordmark && <strong>{item.name}</strong>}<small>{item.note}</small></a>)}<a href="https://e2b.dev/startups" rel="sponsored" aria-label="E2B Startup Program"><img className="e2b-badge" src="/e2b/startup_badge-nameplate-outline-white.svg" alt="E2B Startup Program"/></a></div>
     </section>
     <WorkspaceOrbit/>
 
