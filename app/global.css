@@ -210,9 +210,6 @@ main {
 .footer-grid > div:not(:first-child) a { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a1a599; padding: 8px 0; }
 .footer-grid a:hover { color: var(--ink); }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; border-top: 1px solid var(--line); margin-top: 50px; font-size: 10px; color: #a0a497; }
-.footer-bottom .footer-credit { flex: 1 0 100%; margin: 0 0 8px; }
-.footer-bottom .footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.footer-bottom .footer-credit a:hover { color: var(--ink); }
 .page-intro { padding: 70px 0 50px; max-width: 780px; }
 .page-intro h1 { font-size: clamp(38px,5vw,66px); line-height: 1.08; letter-spacing: -.06em; font-weight: 500; margin: 22px 0; }
 .page-intro p { color: var(--muted); font-size: 16px; max-width: 570px; }
