@@ -31,6 +31,18 @@ SUPERCHARGE_VERSION=1.4.5 bash -c "$(curl -fsSL https://www.superchargeai.in/ins
 
 Git Bash and MSYS2 on Windows can use the same bash script.
 
+## Arch Linux
+
+The curl installer above also works on Arch. To install a package that pacman can manage:
+
+```bash
+git clone https://github.com/supercharge-cli/supercharge-releases.git
+cd supercharge-releases/packaging/aur/supercharge-bin
+makepkg -si
+```
+
+Installs as a pacman-managed package; remove with `sudo pacman -R supercharge-bin`. AUR package coming soon.
+
 ## Windows PowerShell
 
 ```powershell

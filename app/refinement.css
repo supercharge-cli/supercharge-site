@@ -59,6 +59,9 @@
 .provider-instruction>code{font:12px var(--mono);padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
 .provider-instruction strong{font-size:13px;font-weight:500}
 .provider-instruction p,.installation-studio>p{font-size:13px;line-height:1.8;color:var(--muted);margin-top:10px}
+.arch-install-note{font-size:13px;line-height:1.8;color:var(--muted);margin-top:16px}
+.arch-install-note a{color:var(--ink)}
+.arch-install-note code{font:12px var(--mono)}
 .provider-instruction a,.release-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:11px;color:var(--ink);margin-top:8px}
 .platform-downloads{margin-top:22px}
 .platform-downloads>a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);min-height:76px}
