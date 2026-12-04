@@ -17,7 +17,7 @@ The agent calls itself Supercharge AI, built by R3AP3R Editz. It is a terminal U
 4. Type a task and press Enter. The agent asks before it runs a shell command or edits a file.
 5. Press Shift+Tab to move among Agent, Plan, Ask, any custom agent you created, Always-Approve, and Auto-Review. How those differ is on [Permissions](/docs/permissions) and [Custom agents](/docs/agents).
 
-A normal turn can read the repo, edit files, and run commands. `/plan` makes it write the plan first. Ask only answers. `/queue` shows prompts waiting behind the current turn. `/tasks` shows background work. `/resume` comes back to a saved session. `/model` and `/effort` change the model for later turns. `/compact` shrinks history when the window fills up. The full list is on [Slash commands](/docs/slash).
+A normal turn can read the repo, edit files, and run commands. New sessions start on a short tool list (`read_file`, `grep`, `search_replace`, `bash`, plus the question and plan tools) unless MCP servers are already configured or you run `/tools full`. `/plan` makes it write the plan first. Ask only answers. `/undo` restores the last turn. `/rewind` opens the older picker. `/queue` shows prompts waiting behind the current turn. `/tasks` shows background work. `/resume` comes back to a saved session. `/model` and `/effort` change the model for later turns. `/search_setup` stores the Exa and Linkup keys the `web_search` tool uses. `/compact` shrinks history when the window fills up. The full list is on [Slash commands](/docs/slash).
 
 ## Where everything lives
 
@@ -36,6 +36,7 @@ A normal turn can read the repo, edit files, and run commands. `/plan` makes it 
 
 - [CLI commands](/docs/commands) for flags such as `-p`, `-c`, `--yolo`, `supercharge agent`, `supercharge browser`, and `supercharge eval`.
 - [Agent Client Protocol (ACP)](/docs/acp) for editor integration, stdio/WebSocket transports, session lifecycle, authentication, and extensions.
+- [Reference](/docs/reference) for exact files, tools, web search, `/undo`, and every slash command.
 - [Slash commands](/docs/slash) for everything you type after `/`.
 - [Keys](/docs/keys) for the TUI.
 - [Sessions](/docs/sessions), [Permissions](/docs/permissions), [Config](/docs/config), [Memory](/docs/memory), [Extensions](/docs/extensions).
@@ -43,4 +44,4 @@ A normal turn can read the repo, edit files, and run commands. `/plan` makes it 
 - [Custom agents](/docs/agents) for `/new_agent`, the `/agents` form, and Shift+Tab.
 - [Supercharge Studio](/docs/studio) for the desktop app, the Android app, and the headless server. Studio is a window and a phone on top of this same CLI. It does not replace `/setup` or the session files under `~/.supercharge/`.
 
-These pages were last written for CLI **1.4.5**. That stamp is also at the top of the docs sidebar. A published installer can be older. Check what you have with `supercharge --version`.
+These pages were last written for CLI **1.4.71**. That stamp is also at the top of the docs sidebar. A published installer can be older. Check what you have with `supercharge --version`.

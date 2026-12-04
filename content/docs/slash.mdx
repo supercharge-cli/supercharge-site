@@ -18,7 +18,7 @@ Type `/` in the prompt. The menu fuzzy-matches. A skill with `user-invocable: tr
 | `/context` | Breakdown of the context window. |
 | `/session-info`, `/status`, `/info` | Auth, model, turns, context. `c` copies the session id. `y` copies the block. |
 | `/fork` | Branch history into a new agent. |
-| `/rewind`, `/undo` | Drop everything after an earlier turn. |
+| `/rewind` | Open the picker and drop everything after an earlier turn. |
 | `/copy [n] [file]` | Copy the latest reply, or the Nth latest, or write it to a file. A backup is `~/.supercharge/last-copy.txt` (`SUPERCHARGE_COPY_FILE`). |
 | `/export` | Export the conversation. |
 | `/quit`, `/exit` | Quit. |
@@ -38,7 +38,10 @@ Type `/` in the prompt. The menu fuzzy-matches. A skill with `user-invocable: tr
 | `/logout` | Clear session auth. Does not wipe `/setup`. |
 | `/always-approve` | Toggle skip-all permission prompts. |
 | `/auto` | Toggle Auto-Review. A classifier approves tools it treats as safe. |
-| `/plan [text]` | Plan mode. |
+| `/plan [text]` | Plan mode. When you leave it, the next turn is told to implement the plan file and stop when the patch matches. |
+| `/undo` | Restore the last Agent turn only. If that turn started on a clean git tree and the commit message starts with `supercharge:`, this is `git reset --hard HEAD~1` while the tree is still clean. If the tree was already dirty, it writes the saved file copies back. A second `/undo` says there is nothing to undo. This is not `/rewind`. |
+| `/tools [core\|full]` | `core` shows `read_file`, `grep`, `search_replace`, `bash`, `ask_user_question`, `enter_plan_mode`, and `exit_plan_mode`. `full` shows every tool, including MCP. The choice is saved in `~/.supercharge/tool-profile`. With no file, a session that already has MCP servers stays on `full`; otherwise it starts on `core`. |
+| `/retry` | Send the previous prompt again. |
 | `/new_agent`, `/new-agent` | Create a custom agent in this chat. Paste a full prompt, or let the chat draft it. See [Custom agents](/docs/agents). |
 | `/lean` | Switch this chat to the built-in Lean 4 agent (Leancharge). `--lean` on launch does the same. See [Custom agents](/docs/agents#built-in-lean-agent). |
 | `/view-plan`, `/show-plan`, `/plan-view` | Preview the saved plan. |
@@ -70,6 +73,10 @@ Project workflows: `.supercharge/workflows/*.rhai`. User workflows: `~/.supercha
 | `/theme`, `/t` | Color theme. Fullscreen only. |
 | `/settings` | Settings modal, including default screen mode. |
 | `/isetup`, `/imodels`, `/imagine`, `/imagine-video` | Image and video providers. See [Provider setup](/docs/setup). |
+| `/search_setup`, `/web-search-setup`, `/searchsetup` | Exa and Linkup keys, plus a domain allowlist or blocklist, for the `web_search` tool. See [Web search](/docs/setup#web-search). |
+| `/design [on\|off\|status\|text]` | Design mode for UI work. |
+| `/narrator` | Speak the start of each finished reply with the system voice (`spd-say` or `say`). Saved as `[ui] narrator`. |
+| `/no-mistake` | Run the review, test, and lint gate on committed work. |
 
 ## Help and maintenance
 

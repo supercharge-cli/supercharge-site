@@ -23,7 +23,7 @@ Then type:
 
 1. Pick a listed provider, or choose Custom and type a base URL.
 2. Choose the API format: **Chat Completions**, **Messages**, or **Responses**. A listed provider already picks the format that matches its API.
-3. Enter the API key when the provider requires one. A local server can run without a key. Mistral Auth and Nous open a browser instead of asking you to paste a key.
+3. Enter the API key when the provider requires one. A local server can run without a key. Mistral Auth and Nous open a browser. Mistral API Key opens the Vibe key page, then you paste that key. Sarvam asks for its API subscription key.
 4. Pick a model from the list the provider returns, or type an id that endpoint accepts.
 
 ## Listed providers
@@ -43,8 +43,9 @@ Then type:
 | Kimi Coding | API key | Chat Completions |
 | Moonshot (Kimi Anthropic) | API key | Messages |
 | Qwen Cloud | API key | Chat Completions |
-| Mistral Auth | Browser sign-in | Chat Completions |
-| Mistral API Key | Pasted key | Chat Completions |
+| Mistral Auth | Browser sign-in at the Mistral console (`https://console.mistral.ai/codestral/cli/authenticate`). Inside that flow you can also open the Vibe key page and paste the key. Calls are marked so they bill the Vibe plan. | Chat Completions at `https://api.mistral.ai/v1` |
+| Mistral API Key | Opens `https://chat.mistral.ai/code/extensions?focus=key`, then you paste the key. A pasted key is not replaced by a short-lived sign-in token. | Chat Completions at `https://api.mistral.ai/v1` |
+| Sarvam | API subscription key | Chat Completions at `https://api.sarvam.ai/v2` (the CLI does not add another `/v1`). Curated ids include `sarvam-105b`, `glm5.3`, `glm5.3-flash`, `gemma4`, and `deepseekv4.1-flash-1017`. |
 | Together AI | API key | Chat Completions |
 | Fireworks AI | API key | Chat Completions |
 | xAI (Grok) | API key | Chat Completions |
@@ -58,6 +59,8 @@ Then type:
 | LM Studio | Key optional. Default `http://127.0.0.1:1234/v1` | Chat Completions |
 
 After Mistral Auth, `/credits` opens a balance popup for that account. It shows percent used and dollars spent while it loads.
+
+Mistral CLI OIDC (`mistral-oidc`) is not a row in the picker. A saved short-lived token is not sent as a normal API key.
 
 ChatGPT (Codex) browser sign-in exists in the source and can still load a config that was saved earlier. It is hidden from the `/setup` picker while that Responses stream is unfinished. Use OpenAI with an API key for Chat Completions.
 
@@ -90,7 +93,7 @@ If no valid setup exists yet, `/format` tells you to run `/setup` first. The end
 /effort high
 ```
 
-`/model` with no argument fetches `/models` from the saved base URL and lists chat models. The second argument on a reasoning model is an effort level: `low`, `medium`, `high`, or `xhigh`. `/effort` changes effort on the current model only when that model advertises it.
+`/model` with no argument fetches the live model list for the current provider and replaces the list on screen. It does not mix models saved from earlier providers. Mistral Auth, a pasted Mistral key, and any base URL on `api.mistral.ai` use `https://api.mistral.ai/v1/model-catalog?surface=vibe-code`. Sarvam uses `GET https://api.sarvam.ai/v2/models`. The second argument on a reasoning model is an effort level: `low`, `medium`, `high`, or `xhigh`. `/effort` changes effort on the current model only when that model advertises it. The first time a model is used, Supercharge may send one rejected effort name, read the levels the API returns, and cache them under `~/.supercharge/cache/thinking-probe.json`.
 
 From the shell, for one run:
 
@@ -108,6 +111,49 @@ A persistent default:
 [models]
 default = "your-model-id"
 ```
+
+## Web search
+
+`web_search` looks up the live web. It is a tool the model calls. It is not a retrieval index of your repo. Repo lookup is `grep` and `read_file`.
+
+The tool description the model sees is: search the live web for information beyond the model's training data, aimed at coding tasks.
+
+### Which backend runs
+
+Order is fixed in the CLI:
+
+1. **Exa** (`https://api.exa.ai`) when `exa_api_key` is set.
+2. **Linkup** (`https://api.linkup.so`) when Exa is unset, or when the Exa call fails.
+3. **The chat provider's Responses API web search** only when neither Exa nor Linkup has a key and that provider path is enabled.
+
+Each Exa and Linkup HTTP call times out after 20 seconds. A search returns at most 10 results. Snippets are trimmed to 2,000 characters. Page text fetched for a URL is trimmed to 8,000 characters. Errors name the backend and the failure class. They do not include the API key.
+
+### What the model sends
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `query` | yes | The search string. |
+| `objective` | present, may be empty | What should rank first, what to skip, and which facts to pull. |
+| `allowed_domains` | no | Domains for this call. Overrides the saved allowlist for that call. |
+| `mode` | no | `auto` (default) or `lite`. `lite` is the cheaper, lower-latency path. Exa sends type `lite`. Linkup sends depth `fast`. `auto` is Exa type `auto` and Linkup depth `standard`. Any other mode is rejected. |
+| `urls` | no | When set, fetch trimmed text for these URLs instead of running the query. |
+
+### How you configure it
+
+```
+/search_setup
+```
+
+Aliases: `/web-search-setup`, `/searchsetup`. The wizard writes `[toolset.web_search]` in `~/.supercharge/config.toml`.
+
+| Key | Meaning |
+| --- | --- |
+| `exa_api_key` | Exa key. Preferred backend. |
+| `linkup_api_key` | Linkup key. Used when Exa is missing or Exa fails. |
+| `allowed_domains` | Default domains. An array of strings. |
+| `excluded_domains` | Default domains to drop. An array of strings. |
+
+An allowlist and a blocklist are not stored together. Switching one clears the other. A key that is missing or only whitespace does not count as configured. `/tools core` hides `web_search`. `/tools full` shows it with the rest of the tools. MCP servers already configured also keep the full list until you write `core`.
 
 ## Request size
 

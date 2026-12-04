@@ -1,0 +1,237 @@
+---
+title: Reference
+description: Exact CLI facts for 1.4.71 — files, tools, web search, undo, and slash commands
+---
+
+# Reference
+
+Facts below match the CLI source for **1.4.71**. Use this page when a shorter guide and the product disagree.
+
+## What the product is
+
+Supercharge is a local coding agent. You pay the model provider you connect in `/setup`. There is no Supercharge subscription and no Supercharge credit balance.
+
+The model does not search your repo with a vector index. It calls tools:
+
+| Need | Tool |
+| --- | --- |
+| Read a file | `read_file` |
+| Find text in the repo | `grep` |
+| Edit a file | `search_replace` |
+| Run a command | `bash` |
+| Look up the live web | `web_search` |
+| Ask you a choice | `ask_user_question` |
+| Enter or leave plan mode | `enter_plan_mode`, `exit_plan_mode` |
+
+`web_search` is the live web. `grep` is the repo. They are not the same call.
+
+## Files
+
+`SUPERCHARGE_HOME` replaces `~/.supercharge`. `SUPERCHARGE_BIN_DIR` replaces only the install directory.
+
+| Path | Role |
+| --- | --- |
+| `~/.local/bin/supercharge` | Usual binary. `sc` is the same binary when the installer linked it. |
+| `~/.supercharge/config.toml` | Providers, models, UI, `[toolset.web_search]`. |
+| `~/.supercharge/sessions/` | Saved conversations. |
+| `~/.supercharge/memories/` | `USER.md` and `MEMORY.md`. |
+| `~/.supercharge/agents/` | Custom agents for every project. |
+| `~/.supercharge/workflows/` | User workflow scripts (`*.rhai`). Project scripts are `.supercharge/workflows/*.rhai`. |
+| `~/.supercharge/tool-profile` | Text file `core` or `full`. Missing file means core, unless MCP servers are already configured, then full. |
+| `~/.supercharge/turn-arm.json` | Written at the start of an Agent turn. Deleted at the end. |
+| `~/.supercharge/turn-undo.json` | One saved undo. Kind `commit` or kind `files`. |
+| `~/.supercharge/cache/thinking-probe.json` | Cached reasoning levels per base URL and model. |
+| `~/.supercharge/docs/user-guide/` | Guides copied on launch. `/docs` opens them. |
+| `~/.supercharge/last-copy.txt` | Backup of `/copy`. Override with `SUPERCHARGE_COPY_FILE`. |
+
+## Tool lists
+
+`/tools` with no argument reports the saved list. `/tools core` and `/tools full` write `tool-profile`. The filter runs when the session builds the tool list for the model.
+
+Core names, in order:
+
+1. `read_file`
+2. `grep`
+3. `search_replace`
+4. `bash`
+5. `ask_user_question`
+6. `enter_plan_mode`
+7. `exit_plan_mode`
+
+Full is every built-in tool plus MCP tools from configured servers. `web_search` is on the full list only.
+
+## One turn and `/undo`
+
+At the start of an Agent turn the CLI records whether `git status --porcelain` is empty and saves the prompt.
+
+At the end:
+
+- If the worktree is still clean, nothing is saved.
+- If it was clean at the start and `git add -A` plus `git commit` succeed, the undo record is kind `commit`. The message is `supercharge: ` plus the first line of the prompt, cut at 72 characters. The scrollback shows `git diff --stat HEAD~1`.
+- If `git add` works and `git commit` fails, the CLI runs `git reset` (mixed, so the index is unstaged) and then saves file copies instead.
+- If the tree was already dirty, it does not commit. It saves the text of files that turn touched, for relative paths only. Absolute paths and paths that contain `..` are skipped. A file that did not exist is stored with empty content so `/undo` can delete it.
+
+`/undo` restores that one record and then deletes it.
+
+- Kind `commit`: `git reset --hard HEAD~1` only when the current directory matches, the worktree is clean, and the HEAD subject starts with `supercharge:`.
+- Kind `files`: writes the saved text back, or deletes a file whose saved content was empty.
+- A second `/undo` reports that nothing is saved.
+
+`/rewind` is a different command. It opens a picker and drops conversation turns. It is not an alias of `/undo`.
+
+## Plan mode
+
+Plan mode can write the plan file and cannot edit the rest of the repo. When you leave plan mode, the next model turn is told: implement the plan file, do not rewrite the plan, and stop when the patch matches the plan.
+
+## Web search
+
+Tool id: `web_search`.
+
+Backends, in order:
+
+1. Exa at `https://api.exa.ai` when `exa_api_key` is set.
+2. Linkup at `https://api.linkup.so` when Exa is unset or the Exa call fails.
+3. The provider Responses API web-search client only when both keys are unset and that path is enabled.
+
+Limits: 20 second HTTP timeout, 10 results, 2,000 character snippets, 8,000 characters of fetched page text.
+
+Arguments:
+
+| Field | Meaning |
+| --- | --- |
+| `query` | Search string. |
+| `objective` | Ranking and extraction goal. The field is always on the schema. The value may be empty. |
+| `allowed_domains` | Optional domains for this call. |
+| `mode` | `auto` or `lite`. Anything else is an error. `lite` maps to Exa type `lite` and Linkup depth `fast`. `auto` maps to Exa type `auto` and Linkup depth `standard`. |
+| `urls` | When set, fetch those pages instead of searching. |
+
+Config section `[toolset.web_search]`: `exa_api_key`, `linkup_api_key`, `allowed_domains`, `excluded_domains`. Allowlist and blocklist are not kept at the same time. Empty keys are ignored. Set this with `/search_setup` (`/web-search-setup`, `/searchsetup`).
+
+## Providers that differ from a pasted OpenAI-compatible key
+
+| Row | Sign-in | Base URL | Models |
+| --- | --- | --- | --- |
+| Mistral Auth | Browser at `https://console.mistral.ai/codestral/cli/authenticate`. You can also paste a Vibe key from that flow. Requests set `metadata.call_source` to `vibe_code` so they bill the Vibe plan. | `https://api.mistral.ai/v1` | `https://api.mistral.ai/v1/model-catalog?surface=vibe-code` |
+| Mistral API Key | Opens `https://chat.mistral.ai/code/extensions?focus=key`, then you paste the key. A pasted key is kept. A short-lived OIDC token does not replace it. | `https://api.mistral.ai/v1` | Same Vibe catalog, because the host is `api.mistral.ai`. |
+| Sarvam | Paste the API subscription key. Sent as a bearer token. | `https://api.sarvam.ai/v2` | `GET https://api.sarvam.ai/v2/models`. The client does not append `/v1`. Curated ids: `sarvam-105b`, `glm5.3`, `glm5.3-flash`, `gemma4`, `deepseekv4.1-flash-1017`. |
+
+`mistral-oidc` is not a picker row. ChatGPT (Codex) browser sign-in is hidden from the picker.
+
+`/model` with no arguments fetches the current provider, clears the on-screen list, and shows that fetch. It does not merge models from older providers. A failed fetch shows an empty list and a fetch error.
+
+The first time a model needs a reasoning level, the CLI may send the illegal effort name `Superthink`, read the levels in the API error, and cache them in `thinking-probe.json` for that base URL and model.
+
+`/credits` shows the Mistral balance after Mistral Auth. Other providers do not fill that popup.
+
+## Slash commands
+
+Names and descriptions are the strings registered in the terminal UI.
+
+### Session
+
+| Command | Aliases | What it does |
+| --- | --- | --- |
+| `/new` | `/clear` | Start a new session. |
+| `/resume` | | Resume a previous session. |
+| `/dashboard` | `/agents-dashboard`, `/sessions` | Agent dashboard. |
+| `/compact` | | Compact conversation history. Optional instructions. |
+| `/context` | | Context usage, or set the window: `/context 1m`, `/context 256k`, `/context reset`. |
+| `/context-window` | | Set the window when the model advertises more than one. Hidden otherwise. Needs a session. |
+| `/session-info` | | Session info. |
+| `/fork` | | Branch into a peer agent. Flags: `--worktree`, `--no-worktree`, plus an optional directive. |
+| `/rewind` | | Rewind picker. |
+| `/undo` | | Restore the last turn. See above. |
+| `/retry` | | Re-send the previous prompt. |
+| `/copy` | | `/copy [N] [file]`. |
+| `/export` | | Export the conversation. Optional filename. |
+| `/quit` | `/exit` | Quit. |
+| `/home` | `/welcome` | Welcome screen. |
+| `/delete` | | Delete this session. |
+| `/rename` | `/title` | Rename. `/rename --auto` resumes auto-titles. |
+| `/history` | | Search prompt history. |
+| `/share` | | Sharing is turned off. The menu still lists it. |
+| `/cd` | | Directory for new agents. Dashboard only. |
+| `/transcript` | `/log` | Open the session in `$PAGER`. |
+| `/find` | | Search the scrollback. |
+| `/jump` | | Jump to a turn. |
+| `/timeline` | | Timeline sidebar. |
+| `/timestamps` | | Show or hide timestamps. |
+| `/expand` | | Re-print the last collapsed block. Minimal mode. |
+| `/recap` | `/summarize` | Scrollback summary. Not sent to the model as your next prompt. |
+| `/queue` | | Prompts waiting behind the current turn. |
+| `/tasks` | | Background tasks, subagents, and scheduled jobs. |
+| `/voice` | | Dictation. Ctrl+Space or F8 starts. Esc stops. Enter stops and sends. |
+
+### Agent behavior
+
+| Command | Aliases | What it does |
+| --- | --- | --- |
+| `/model` | `/m`, `/models` | Switch model. Optional window and effort. |
+| `/effort` | `/thinking` | Reasoning effort for the current model. |
+| `/setup` | | Provider, key, and model. `/login` opens the same flow. |
+| `/format` | | Chat Completions, Messages, or Responses. |
+| `/always-approve` | | Skip permission prompts. |
+| `/auto` | | A classifier approves tools it treats as safe. |
+| `/plan` | | Enter plan mode. Optional description. |
+| `/view-plan` | `/show-plan`, `/plan-view` | Show the saved plan. |
+| `/tools` | | `/tools`, `/tools core`, `/tools full`. |
+| `/design` | | `on`, `off`, `status`, or a UI task to build and verify. |
+| `/no-mistake` | | Review, test, and lint gate. Optional `--skip`, `--no-publish`, `--base-branch`, and a task. |
+| `/btw` | | Side question that does not join the main turn. |
+| `/loop` | | Repeat a prompt. Minimum interval 60 seconds. Jobs expire after 7 days. |
+| `/workflow` | | Launch or manage a workflow: runs, pause, resume, stop, save. |
+| `/workflows` | | Browse installed workflows. |
+| `/save-tokens` | `/pony`, `/ponytail` | Shorter replies. `on` or `off`. |
+| `/REA-mode` | `/rea-mode`, `/rea` | Add the reverse-engineering guide to every turn. |
+| `/multiline` | `/ml` | Swap Enter and Shift+Enter. |
+| `/vim-mode` | | Vim keys in the scrollback. Saved as `[ui] vim_mode`. |
+| `/narrator` | | Speak the start of each finished reply. Saved as `[ui] narrator`. |
+| `/compact-mode` | | Tighter layout. |
+| `/edit-prompt` | | Open `$VISUAL`, then `$EDITOR`, then `vi`. Saving does not send. |
+
+### Extensions and look
+
+| Command | Aliases | What it does |
+| --- | --- | --- |
+| `/skills` | | Skills tab. |
+| `/plugins` | `/plugin` | Plugins tab. |
+| `/marketplace` | | Marketplace tab. |
+| `/hooks` | | Hooks tab. |
+| `/mcps` | | MCP server status. |
+| `/config-agents` | `/agents` | Custom agents. Not the live dashboard. |
+| `/personas` | | Create, edit, and delete personas. |
+| `/theme` | `/t` | Color theme. |
+| `/settings` | `/config`, `/preferences`, `/prefs` | Settings modal. Arguments are ignored. |
+| `/isetup` | `/imagine-setup`, `/image-setup` | Image endpoint, key, format, and model. |
+| `/imodels` | `/imagine-model`, `/image-model`, `/imodel` | Image model. |
+| `/imagine` | | Generate an image from text. |
+| `/imagine-video` | | Generate a video from text. |
+| `/search_setup` | `/web-search-setup`, `/searchsetup` | Exa, Linkup, and domain policy. |
+
+### Help
+
+| Command | Aliases | What it does |
+| --- | --- | --- |
+| `/help` | | Command palette. Same as Ctrl+P. |
+| `/doctor` | `/terminal-setup`, `/terminal-check`, `/terminal-info` | Terminal checks. `/doctor fix` lists automatic fixes. |
+| `/codecov` | | Local coverage and duplicate-code report. `fix` queues an agent turn for the listed gaps. Nothing is uploaded. |
+| `/tutorial` | `/tour`, `/onboarding` | Short tips. |
+| `/docs` | `/howto`, `/guides` | Built-in guides. `/docs web` opens the site docs. `/docs <title>` opens one guide. |
+| `/release-notes` | `/changelog` | Notes for this version. |
+| `/feedback` | | Feedback form, or send when you pass text. |
+| `/import-settings` | `/import-claude` | Import modal. Scans `.claude/settings*.json`, `~/.claude.json`, and `.mcp.json`. |
+| `/usage` | `/cost` | Token totals for this session. |
+| `/credits` | | Mistral plan and usage. |
+| `/memory` | `/mem` | Browse memories. |
+| `/flush` | | Save this session's memory now. |
+| `/dream` | | Consolidate saved memories now. |
+| `/remember` | | Save a memory note. Works when the experimental memory switch is off. |
+| `/privacy` | | Coding data, retention, and training settings. |
+| `/announcements` | | `hide` or `show`. |
+| `/donate` | `/support`, `/sponsor` | Support page. |
+| `/toggle-mouse-reporting` | | Shown only when `[ui] mouse_reporting_toggle` is true. |
+| `/debug` | | `scroll`, `fps`, or `log`. Listed on debug builds. A release binary still runs the name. |
+| `/scroll-debug` | | Scroll diagnostics. Not listed. |
+| `/gboom` | | Hidden. |
+
+Shell session names that still work when typed: `/hooks-list`, `/hooks-trust`, `/hooks-untrust`, `/hooks-add`, `/hooks-remove`, `/plugins list`, `/plugins install`, `/plugins uninstall`, `/plugins update`, `/plugins reload` (`/reload-plugins`), `/plugins trust`, `/plugins add`, `/plugins remove`.
