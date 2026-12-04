@@ -17,6 +17,28 @@ Then type:
 /setup
 ```
 
+These frames were taken in Ptyxis from Supercharge 1.4.71. The model name in the prompt footer is whatever that machine already had selected.
+
+<video
+  src="/docs/setup-walkthrough.mp4"
+  poster="/docs/setup-home.png"
+  controls
+  playsInline
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A short recording of the start screen, the /setup suggestion, the provider list, and web search setup.
+</video>
+
+![Start screen. The prompt is at the bottom. Type /setup there.](/docs/setup-home.png)
+
+Typing `/` opens command suggestions. `/setup` is the provider wizard. `/search_setup` is web search. `/image-setup` is image generation.
+
+![Slash suggestions after typing /setup](/docs/setup-slash.png)
+
+Enter opens the provider list. Type to filter. Enter continues on the highlighted row. Esc closes the list.
+
+![Provider setup list](/docs/setup-providers.png)
+
 `/login` opens the setup flow. `supercharge login` is the terminal entry point for provider configuration when an ACP editor reports missing authentication. `/logout` clears session-based auth only. Provider URL and key settings remain under `/setup`. See [ACP authentication](/docs/acp#authentication-and-permissions).
 
 ## What you enter
@@ -145,6 +167,10 @@ Each Exa and Linkup HTTP call times out after 20 seconds. A search returns at mo
 ```
 
 Aliases: `/web-search-setup`, `/searchsetup`. The wizard writes `[toolset.web_search]` in `~/.supercharge/config.toml`.
+
+Space toggles a provider. Enter continues. The shot below has Exa checked because that install already stored an Exa key. A new install starts with both boxes clear until you add a key. The key itself is not drawn on this screen.
+
+![Web search setup. Exa is checked. Linkup is not.](/docs/setup-web-search.png)
 
 | Key | Meaning |
 | --- | --- |
