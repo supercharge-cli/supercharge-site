@@ -35,6 +35,10 @@ Turning on the permission mode you are already in switches back to ask. Turning 
 
 Always-approve is the mode to use when nobody is at the keyboard (`supercharge agent serve`, a daemon, CI). Deny rules and hooks still apply.
 
+Each Shift+Tab prints `Switched to mode: <name>` and updates the label on the prompt border. Plan is orange, Ask is amber, Always-Approve and Auto-Review stack beside it.
+
+![The prompt after each Shift+Tab: Default, Plan, Ask, Always-Approve, Auto-Review](/docs/tui-modes.png)
+
 ## Rules
 
 `--allow` and `--deny` are repeatable and work in the UI and in headless mode. They gate a tool. They do not remove it. `--disallowed-tools` removes the tool from a headless run.

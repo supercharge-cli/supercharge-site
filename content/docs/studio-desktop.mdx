@@ -50,6 +50,46 @@ Use the `.exe` setup for a normal install, or the `.msi` when you deploy from In
 
 Windows Server with no desktop should use the [headless server](/docs/studio-server), not this window.
 
+## What the window shows
+
+These frames come from Studio's web build running against a real `supercharge agent serve`. The desktop window is the same interface. The sessions in the sidebar were created by the CLI, which is why Studio lists them.
+
+The project list is on the left. Each folder is a project and each row under it is a chat. The top bar shows the chat title and the connection state.
+
+![Studio home: project list on the left, an empty workspace on the right](/docs/studio-home.png)
+
+Opening a chat shows the saved conversation. A tool call appears as a card. This one is a file read marked Completed, followed by the reply.
+
+![A Studio chat with a user message, a Read tool card, and the agent reply](/docs/studio-chat.png)
+
+The model button under the transcript opens the model picker. It lists the models the CLI knows about and lets you type a custom model id.
+
+![The model picker above the composer](/docs/studio-model.png)
+
+The mode button sets the work mode (Agent, Plan, Ask) and the tool permissions (Ask, Auto, Always Approve).
+
+![The work mode and tool permission menu](/docs/studio-mode.png)
+
+Typing `/` in the composer opens the slash commands.
+
+![Slash commands listed above the composer](/docs/studio-slash.png)
+
+Ctrl+K opens the command palette. It starts a chat, opens settings, and switches the color theme.
+
+![The command palette with New chat, Open settings, and theme entries](/docs/studio-palette.png)
+
+Settings has a Connection tab for the agent address and key. The key is masked. It also has notification options.
+
+![The Settings Connection tab with the transport, agent address, and a masked key](/docs/studio-settings.png)
+
+The Appearance tab sets text size, density, and the color theme. Keybindings lists the shortcuts. Agent sets the default model and permission mode.
+
+![The Appearance settings tab](/docs/studio-appearance.png)
+
+![The Keybindings settings tab](/docs/studio-keybindings.png)
+
+![The Agent settings tab with model, permission mode, and context window](/docs/studio-agent.png)
+
 ## Pairing a phone from the desktop
 
 In the window, choose **Public** when the phone is not on the same network. Public mode registers this computer on `wss://relay.superchargeai.in` and shows a QR. **Local** keeps the gateway on the LAN only. The QR and the `scstudio://` link are described on [Supercharge Studio](/docs/studio).

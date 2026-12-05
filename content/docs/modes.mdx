@@ -25,6 +25,10 @@ supercharge -p "Explain src/lib.rs" --output-format json
 
 Use `--output-format streaming-json` for line-delimited session updates, or `streaming-messages-json` for message-format streaming. `--max-turns`, `--tools`, and `--disallowed-tools` apply to headless one-shot runs, not the interactive terminal UI. For approval-free trusted automation, use `--yolo`; deny rules and hooks still apply. See [CLI commands](/docs/commands) and [Permissions](/docs/permissions).
 
+`--output-format plain` is the default. It prints only the answer, as in this run.
+
+![A one-shot supercharge -p prompt and its plain-text answer](/docs/cli-oneshot.png)
+
 ## Client integrations
 
 For a local editor:
@@ -41,6 +45,21 @@ supercharge agent --always-approve serve --bind 127.0.0.1:2419 --secret YOUR_TOK
 ```
 
 The agent's shared flags go before `stdio` or `serve`; `--bind` and `--secret` go after `serve`. The server's default bind is `127.0.0.1:2419`. See [Agent Client Protocol (ACP)](/docs/acp) for editor setup, connection URLs, session messages, authentication, permissions, live model selection, and extensions.
+
+This recording starts `agent serve`. It prints the address, the secret, and the WebSocket URL a client uses. The secret here is the placeholder `YOUR_TOKEN`.
+
+<video
+  src="/docs/agent-serve.mp4"
+  poster="/docs/cli-agent-serve.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of supercharge agent serve starting and printing its address, secret, and WebSocket URL.
+</video>
+
+![supercharge agent serve startup output with address 127.0.0.1:2419 and the WebSocket URL](/docs/cli-agent-serve.png)
 
 ## HTTP inbox
 

@@ -83,6 +83,10 @@ At the end:
 
 Plan mode can write the plan file and cannot edit the rest of the repo. When you leave plan mode, the next model turn is told: implement the plan file, do not rewrite the plan, and stop when the patch matches the plan.
 
+Shift+Tab reaches Plan. The label on the prompt border changes to `plan`.
+
+![The prompt after each Shift+Tab, including the Plan stop](/docs/tui-modes.png)
+
 ## Web search
 
 Tool id: `web_search`.
@@ -122,6 +126,10 @@ Config section `[toolset.web_search]`: `exa_api_key`, `linkup_api_key`, `allowed
 The first time a model needs a reasoning level, the CLI may send the illegal effort name `Superthink`, read the levels in the API error, and cache them in `thinking-probe.json` for that base URL and model.
 
 `/credits` shows the Mistral balance after Mistral Auth. Other providers do not fill that popup.
+
+`/model` with no argument opens the picker for the saved provider. The row `__custom__` lets you type a model id.
+
+![The /model picker listing one model and a custom entry](/docs/tui-model.png)
 
 ## Slash commands
 

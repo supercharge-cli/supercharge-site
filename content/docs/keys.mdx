@@ -26,6 +26,10 @@ Bindings are built in. They are not remapped from a keymap file.
 | @ | File picker. `@src/main.rs:10-50` attaches a line range. `@!.env` includes ignored and hidden files. |
 | ↑ | On an empty prompt, recall history. |
 
+Shift+Tab steps through the modes. The footer shows the current one. From the top: Default, Plan, Ask, Always-Approve, Auto-Review, back to Default. Each frame is a real screen after one more Shift+Tab.
+
+![Five terminal prompts after each Shift+Tab, showing Default, Plan, Ask, Always-Approve, and Auto-Review](/docs/tui-modes.png)
+
 ## Scrollback
 
 Simple mode is the default. `/vim-mode` or `[ui] vim_mode = true` enables the letter keys.

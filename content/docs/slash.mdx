@@ -7,6 +7,14 @@ description: Every built-in / command in the terminal UI
 
 Type `/` in the prompt. The menu fuzzy-matches. A skill with `user-invocable: true` shows up here too. If a skill reuses a built-in name, the built-in keeps that name and the skill is `/plugin-name:command`.
 
+Typing `/` opens the menu. It lists commands with a one-line description.
+
+![The slash menu open above the prompt](/docs/tui-slash.png)
+
+`/help` opens the command palette, grouped by Session, Context, and Model and Input, with the slash name and key on the right.
+
+![The /help command palette listing session and context commands](/docs/tui-palette.png)
+
 ## Session
 
 | Command | What it does |

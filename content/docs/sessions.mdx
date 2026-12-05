@@ -24,6 +24,10 @@ A resumed session comes back as Agent, Plan, or Ask. A custom agent you had sele
 
 `--fork-session` with `-c` or `-r` copies history into a new id instead of appending.
 
+From a shell, `supercharge sessions list` prints recent sessions with their id, created and updated time, and summary.
+
+![supercharge sessions list showing two sessions with ids, dates, and summaries](/docs/cli-sessions.png)
+
 ## Names
 
 ```
@@ -45,6 +49,10 @@ Auto-compact runs when the context window reaches about 85%. Change that with `[
 
 `/fork` branches from the current point without deleting the original.
 
+`/context` opens the context panel. The first tab shows the window, the system prompt, messages, free space, and tool definitions.
+
+![The /context panel showing tokens used out of the 128K window](/docs/tui-context.png)
+
 ## Copy and export
 
 ```
@@ -59,6 +67,10 @@ Auto-compact runs when the context window reaches about 85%. Change that with `[
 ```bash
 supercharge usage <session-id> [turn]
 ```
+
+`/session-info` is the third tab of that panel: version, session id, working directory, model, and turn count.
+
+![The /session-info panel with the session id and working directory](/docs/tui-session-info.png)
 
 ## Dashboard
 
