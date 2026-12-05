@@ -25,7 +25,7 @@ supercharge -p "Explain src/lib.rs" --output-format json
 
 Use `--output-format streaming-json` for line-delimited session updates, or `streaming-messages-json` for message-format streaming. `--max-turns`, `--tools`, and `--disallowed-tools` apply to headless one-shot runs, not the interactive terminal UI. For approval-free trusted automation, use `--yolo`; deny rules and hooks still apply. See [CLI commands](/docs/commands) and [Permissions](/docs/permissions).
 
-`--output-format plain` is the default. It prints only the answer, as in this run.
+`--output-format plain` is the default. It prints only the answer, as in this run of `-p`.
 
 ![A one-shot supercharge -p prompt and its plain-text answer](/docs/cli-oneshot.png)
 

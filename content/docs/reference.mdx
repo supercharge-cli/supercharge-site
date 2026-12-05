@@ -77,11 +77,32 @@ At the end:
 - Kind `files`: writes the saved text back, or deletes a file whose saved content was empty.
 - A second `/undo` reports that nothing is saved.
 
-`/rewind` is a different command. It opens a picker and drops conversation turns. It is not an alias of `/undo`.
+`/rewind` is a different command. It opens a picker and drops conversation turns. It is not an alias of `/undo`. In the 1.4.73 slash menu, `/undo` is labeled "Rewind to a previous turn" and opens that picker. The frames below are that flow.
+
+![The slash menu describing /undo as Rewind to a previous turn](/docs/tui-undo-menu.png)
+
+![Confirming a rewind of the last turn](/docs/tui-undo-confirm.png)
 
 ## Plan mode
 
 Plan mode can write the plan file and cannot edit the rest of the repo. When you leave plan mode, the next model turn is told: implement the plan file, do not rewrite the plan, and stop when the patch matches the plan.
+
+Shift+Tab to Plan, then ask for a short plan. When the plan is ready, the preview opens with **a** to approve, **s** to request changes, and **q** to quit plan. Approving prints `Plan approved` and turns plan mode off.
+
+<video
+  src="/docs/tui-plan.mp4"
+  poster="/docs/tui-plan.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of Plan mode writing a plan and the approval view.
+</video>
+
+![The plan preview with a approve, s request changes, and q quit plan](/docs/tui-plan.png)
+
+![After approval: Plan approved, plan mode off, and a short summary of the plan](/docs/tui-plan-approved.png)
 
 Shift+Tab reaches Plan. The label on the prompt border changes to `plan`.
 

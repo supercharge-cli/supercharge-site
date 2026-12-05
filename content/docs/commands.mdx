@@ -70,9 +70,20 @@ supercharge -c -p "Continue the migration"
 supercharge -r 3f2a1c0e-0000-4000-8000-000000000000
 ```
 
-`-p` prints one answer and exits. In this run the prompt asked what `src/server.js` does, and the reply is what the model returned. The shot used a small free model with `--tools read_file` and a short system prompt, so the whole request stayed small.
+`-p` prints one answer and exits. In this run the prompt asked what `src/server.js` does. The command used `--tools read_file` and a short system prompt. The reply is what the model returned. Idle waiting is cut from the recording.
 
-![A supercharge -p one-shot prompt and the two-sentence answer printed in the terminal](/docs/cli-oneshot.png)
+<video
+  src="/docs/cli-oneshot.mp4"
+  poster="/docs/cli-oneshot.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of a supercharge -p one-shot prompt and the printed answer.
+</video>
+
+![A supercharge -p one-shot prompt and the answer printed in the terminal](/docs/cli-oneshot.png)
 
 ## Subcommands
 

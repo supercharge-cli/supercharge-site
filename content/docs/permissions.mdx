@@ -39,6 +39,10 @@ Each Shift+Tab prints `Switched to mode: <name>` and updates the label on the pr
 
 ![The prompt after each Shift+Tab: Default, Plan, Ask, Always-Approve, Auto-Review](/docs/tui-modes.png)
 
+When a file edit needs approval, this prompt appears. The first row would turn on always-approve. Tab moves the mark to **Yes**, which allows only this edit. The keys are listed on the bottom row.
+
+![The Allow Edit prompt with Yes selected](/docs/tui-perm.png)
+
 ## Rules
 
 `--allow` and `--deny` are repeatable and work in the UI and in headless mode. They gate a tool. They do not remove it. `--disallowed-tools` removes the tool from a headless run.

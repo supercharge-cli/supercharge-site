@@ -15,20 +15,24 @@ Three pieces ship together:
 | Android app | A phone | The remote control. It never runs the model itself. |
 | Server | A terminal-only Linux, macOS, or Windows machine | A small gateway. The phone pairs with it. It starts `supercharge agent serve`. |
 
-A recording of the Studio window against a real agent: a saved session with its tool card and reply, the model and mode pickers, the command menu, and Settings.
+A recording of Studio against a real agent: a question, a file-read tool card and a reply, then an edit that opens the permission dialog. The earlier walkthrough of the model picker, mode menu, and Settings is still in the desktop page.
 
 <video
-  src="/docs/studio-tour.mp4"
+  src="/docs/studio-live.mp4"
   poster="/docs/studio-chat.png"
   controls
   playsInline
   preload="none"
   style={{ width: "100%", borderRadius: 12 }}
 >
-  A recording of Supercharge Studio opening a chat, then the model picker, mode picker, slash menu, command palette, and settings.
+  A recording of Supercharge Studio answering a question with a file-read tool card, then prompting to allow an edit.
 </video>
 
-![Supercharge Studio with the project list on the left and a chat with a file read and a reply](/docs/studio-chat.png)
+![Studio chat with a Read tool card marked Completed and the agent's reply](/docs/studio-chat.png)
+
+![The Studio permission dialog asking to allow an edit to src/server.js](/docs/studio-perm.png)
+
+![After Yes: the Edit tool card shows the new /health line and the agent's summary](/docs/studio-edited.png)
 
 Download the newest files from the [Studio release](https://github.com/supercharge-cli/supercharge-studio/releases/latest). Names do not include a version, so the same link stays current.
 

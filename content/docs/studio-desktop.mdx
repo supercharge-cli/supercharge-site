@@ -58,9 +58,15 @@ The project list is on the left. Each folder is a project and each row under it 
 
 ![Studio home: project list on the left, an empty workspace on the right](/docs/studio-home.png)
 
-Opening a chat shows the saved conversation. A tool call appears as a card. This one is a file read marked Completed, followed by the reply.
+Opening a chat shows the conversation. A tool call appears as a card. This recording is a live turn: a file read marked Completed, then the reply. The mode control under the composer is set to Agent and Ask, so the next edit asks for permission.
 
 ![A Studio chat with a user message, a Read tool card, and the agent reply](/docs/studio-chat.png)
+
+When an edit needs approval, Studio opens this dialog. **Yes** allows only this call. The other **Yes** row would allow all edits for the rest of the session.
+
+![The permission dialog for editing src/server.js, with Yes in the list](/docs/studio-perm.png)
+
+![The completed edit card and the agent's summary of the new /health route](/docs/studio-edited.png)
 
 The model button under the transcript opens the model picker. It lists the models the CLI knows about and lets you type a custom model id.
 
