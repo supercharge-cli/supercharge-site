@@ -19,6 +19,12 @@ Headless runs keep MCP meta-tools even when `--tools` limits built-in tools, unl
 
 File-backed tool arguments: the `use_tool` tool accepts `tool_input_file` (a JSON arguments object) or a JSON file invocation, so a large payload does not have to sit inline in the prompt.
 
+`supercharge mcp list` prints the configured servers. `/mcp` opens the same list in the terminal UI, on the MCP Servers tab. Keys at the bottom add, authenticate, enable, or remove a server.
+
+![supercharge mcp list with no servers configured](/docs/cli-mcp-list.png)
+
+![The MCP Servers tab with its key hints](/docs/tui-mcp.png)
+
 ## Skills
 
 A skill is a folder with `SKILL.md`. User-invocable skills show up as slash commands. `/skills` lists what is loaded.
@@ -37,6 +43,10 @@ A plugin bundles skills, commands, agents, hooks, and MCP servers.
 ```
 
 In the terminal UI the modal does the same work. Trust is separate from install. Read the hooks guide inside `/docs` before you enable a hook that runs a shell command.
+
+`supercharge plugin list` prints installed plugins.
+
+![supercharge plugin list with no plugins installed](/docs/cli-plugin-list.png)
 
 ## Hooks
 
@@ -73,6 +83,10 @@ Plugin management from the prompt:
 ```
 
 `/plugin` is the same as `/plugins`. Install without `--trust` leaves the plugin untrusted. Uninstall without `--confirm` asks first.
+
+`/hooks` opens the Hooks tab of the same panel.
+
+![The Hooks tab](/docs/tui-hooks.png)
 
 ## Project rules
 

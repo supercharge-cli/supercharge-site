@@ -13,6 +13,21 @@ supercharge --version
 supercharge update
 ```
 
+A short recording of `--version`, `models`, `du`, `--help`, and a one-shot `-p` prompt. The wait for the model is cut from the recording.
+
+<video
+  src="/docs/cli-basics.mp4"
+  poster="/docs/cli-help.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of supercharge --version, models, du, -h, and a one-shot -p prompt.
+</video>
+
+![Output of supercharge -h showing the first options](/docs/cli-help.png)
+
 ## Everyday flags
 
 | Flag | What it does |
@@ -55,6 +70,21 @@ supercharge -c -p "Continue the migration"
 supercharge -r 3f2a1c0e-0000-4000-8000-000000000000
 ```
 
+`-p` prints one answer and exits. In this run the prompt asked what `src/server.js` does. The command used `--tools read_file` and a short system prompt. The reply is what the model returned. Idle waiting is cut from the recording.
+
+<video
+  src="/docs/cli-oneshot.mp4"
+  poster="/docs/cli-oneshot.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of a supercharge -p one-shot prompt and the printed answer.
+</video>
+
+![A supercharge -p one-shot prompt and the answer printed in the terminal](/docs/cli-oneshot.png)
+
 ## Subcommands
 
 | Command | What it does |
@@ -75,7 +105,28 @@ supercharge -r 3f2a1c0e-0000-4000-8000-000000000000
 | `supercharge eval run --dataset <path>` | Grade a JSONL dataset, or a directory of `.jsonl` files. |
 | `supercharge eval best-of` | Race several attempts at one task and keep the patch that passes `--test-cmd`. |
 
+`supercharge models` lists the models from your saved provider and marks the default.
+
+![Output of supercharge models listing one model marked default](/docs/cli-models.png)
+
 `supercharge clone <url> [dir]` is off unless Grove clone is enabled (`SUPERCHARGE_CLONE=1`, `SUPERCHARGE_GROVE=1`, or the matching config). The default checkout is depth 1. `--full-history` clones everything.
+
+## Check your setup
+
+These run without starting the terminal UI.
+
+| Command | What it shows |
+| --- | --- |
+| `supercharge doctor` | Terminal, clipboard, color, and input support, with findings and a suggested fix for each. |
+| `supercharge inspect` | The configuration Supercharge discovers for this directory: project instructions, permissions, skills, agents, plugins, and config sources. |
+| `supercharge du` | What the Supercharge home directory uses on disk. Alias `disk-usage`. |
+| `supercharge sessions list` | Recent sessions. `sessions search <query>` searches them. `sessions delete` removes one. |
+
+![supercharge doctor output with Environment, Clipboard, Voice, and Findings sections](/docs/cli-doctor.png)
+
+![supercharge inspect output for a project folder](/docs/cli-inspect.png)
+
+![supercharge du output listing sessions, logs, and docs sizes](/docs/cli-du.png)
 
 ## Browser tools
 

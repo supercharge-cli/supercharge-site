@@ -39,6 +39,25 @@ The chat asks at most five things, and it skips any you already answered:
 
 Stay on Agent while it writes. Ask will not create the file. When the file exists, Shift+Tab until the banner says `Switched to mode: <name>`.
 
+The recording below starts that chat flow with the prompt already on the line. The agent uses those words as the prompt, then asks the remaining questions (name first). After the answers, it writes the agent file.
+
+<video
+  src="/docs/tui-new-agent.mp4"
+  poster="/docs/tui-new-agent.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of /new_agent asking the setup questions and writing the agent file.
+</video>
+
+![/new_agent asking what the agent should be named, with suggested names](/docs/tui-new-agent.png)
+
+![The created reviewer agent, with its name, description, scope, and prompt](/docs/tui-new-agent-done.png)
+
+The path in that last frame is a throwaway Supercharge home used for the recording. On your machine the user-scope file is `~/.supercharge/agents/<name>.md`.
+
 ## Create one from the form
 
 ```
@@ -48,6 +67,10 @@ Stay on Agent while it writes. Ask will not create the file. When the file exist
 Press `n`. The form asks for a name, a description, and the instructions. Space toggles **user** (every project) and **project** (this repo only). Enter saves. Esc cancels.
 
 `/agents` lists only agents you created. Skills, plugin agents, and bundled agents are not in that list and not in the Shift+Tab ring.
+
+`/agents` opens the agents panel. Built-in agents are listed first. The keys at the bottom create, view, search, and toggle.
+
+![The /agents panel listing the built-in agents](/docs/tui-agents.png)
 
 ## Name rules
 

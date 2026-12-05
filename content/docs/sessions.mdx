@@ -18,11 +18,32 @@ supercharge -r "session title"
 
 Inside the UI: `/new`, `/resume`, Ctrl+N, or `/home` to return to the welcome list. On that list, `d` then `y` deletes a session you are not inside. `/delete` deletes the current one after you confirm.
 
+`supercharge -c` reopens the newest session for this directory. `/resume` opens the picker. Both work for sessions started in the terminal UI.
+
+<video
+  src="/docs/tui-resume.mp4"
+  poster="/docs/tui-resume.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of supercharge -c reopening a session, then the /resume picker.
+</video>
+
+![supercharge -c reopening the latest session in this directory](/docs/tui-continue.png)
+
+![The /resume picker listing saved sessions for this directory](/docs/tui-resume.png)
+
 `-s` / `--session-id` creates a new session with a UUID you choose. It does not open an old one.
 
 A resumed session comes back as Agent, Plan, or Ask. A custom agent you had selected is not the current mode after a restart. The markdown file is still on disk. Shift+Tab selects it again. See [Custom agents](/docs/agents).
 
 `--fork-session` with `-c` or `-r` copies history into a new id instead of appending.
+
+From a shell, `supercharge sessions list` prints recent sessions with their id, created and updated time, and summary.
+
+![supercharge sessions list showing two sessions with ids, dates, and summaries](/docs/cli-sessions.png)
 
 ## Names
 
@@ -39,11 +60,35 @@ A resumed session comes back as Agent, Plan, or Ask. A custom agent you had sele
 /compact
 /compact keep the auth implementation
 /rewind
+/undo
 ```
+
+In CLI 1.4.73, typing `/undo` in the slash menu is described as "Rewind to a previous turn" and opens the same kind of turn picker as `/rewind`. Confirming it drops later conversation and puts the chosen prompt back in the composer. This recording starts from a finished edit, opens that picker, and confirms.
+
+<video
+  src="/docs/tui-undo.mp4"
+  poster="/docs/tui-undo-confirm.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of /undo opening the rewind picker and confirming the chosen turn.
+</video>
+
+![The slash menu describing /undo as Rewind to a previous turn](/docs/tui-undo-menu.png)
+
+![Confirming the rewind of the last turn](/docs/tui-undo-confirm.png)
+
+![After confirming: Reverted conversation, with the previous prompt restored](/docs/tui-undo-done.png)
 
 Auto-compact runs when the context window reaches about 85%. Change that with `[session] auto_compact_threshold_percent`. `/context` shows system prompt, messages, reasoning, free space, and estimates for tools, skills, and MCP.
 
 `/fork` branches from the current point without deleting the original.
+
+`/context` opens the context panel. The first tab shows the window, the system prompt, messages, free space, and tool definitions.
+
+![The /context panel showing tokens used out of the 128K window](/docs/tui-context.png)
 
 ## Copy and export
 
@@ -59,6 +104,10 @@ Auto-compact runs when the context window reaches about 85%. Change that with `[
 ```bash
 supercharge usage <session-id> [turn]
 ```
+
+`/session-info` is the third tab of that panel: version, session id, working directory, model, and turn count.
+
+![The /session-info panel with the session id and working directory](/docs/tui-session-info.png)
 
 ## Dashboard
 

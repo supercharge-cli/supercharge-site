@@ -17,6 +17,40 @@ The agent calls itself Supercharge AI, built by R3AP3R Editz. It is a terminal U
 4. Type a task and press Enter. The agent asks before it runs a shell command or edits a file.
 5. Press Shift+Tab to move among Agent, Plan, Ask, any custom agent you created, Always-Approve, and Auto-Review. How those differ is on [Permissions](/docs/permissions) and [Custom agents](/docs/agents).
 
+This recording shows a real session in a terminal: the start screen, the `/` menu, Shift+Tab moving through the modes, and the `/help` palette, `/settings`, and `/context` panels.
+
+<video
+  src="/docs/tui-tour.mp4"
+  poster="/docs/tui-home.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of the Supercharge start screen, the slash menu, mode switching with Shift+Tab, and the settings and context panels.
+</video>
+
+![Supercharge start screen with the prompt at the bottom](/docs/tui-home.png)
+
+The next recording is a real turn in the same terminal UI: a short question, a file read, then an edit that waits for approval. Option 3, **Yes**, allows only that edit. The model label in the footer is the name saved for this provider (`Flash` in this recording).
+
+<video
+  src="/docs/tui-live.mp4"
+  poster="/docs/tui-chat.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of a real Supercharge turn: a question about the repo, a file read, an edit, and the permission prompt.
+</video>
+
+![A short question, a file-read tool card, and the one-sentence reply](/docs/tui-chat.png)
+
+![The permission prompt for editing src/server.js, with Yes selected](/docs/tui-perm.png)
+
+![The approved edit and the agent's summary of the new /health route](/docs/tui-edited.png)
+
 A normal turn can read the repo, edit files, and run commands. New sessions start on a short tool list (`read_file`, `grep`, `search_replace`, `bash`, plus the question and plan tools) unless MCP servers are already configured or you run `/tools full`. `/plan` makes it write the plan first. Ask only answers. `/undo` restores the last turn. `/rewind` opens the older picker. `/queue` shows prompts waiting behind the current turn. `/tasks` shows background work. `/resume` comes back to a saved session. `/model` and `/effort` change the model for later turns. `/search_setup` stores the Exa and Linkup keys the `web_search` tool uses. `/compact` shrinks history when the window fills up. The full list is on [Slash commands](/docs/slash).
 
 ## Where everything lives

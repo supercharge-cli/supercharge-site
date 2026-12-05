@@ -45,6 +45,23 @@ supercharge-studio-server pair
 
 That prints a QR and one `scstudio://pair?...` line. On the phone, paste the line or scan the QR. The server asks you to approve the device name. `pair --yes` approves without asking.
 
+This recording runs `--version`, `--help`, and `run --spawn-agent`. The server starts the agent, then prints the gateway address and the pairing hint. The secret in the frame is the placeholder `YOUR_SECRET`. The recording leaves out `pair`, because its link carries a one-time key.
+
+<video
+  src="/docs/studio-server.mp4"
+  poster="/docs/studio-server-run.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of supercharge-studio-server --version, --help, and run --spawn-agent.
+</video>
+
+![supercharge-studio-server run --spawn-agent starting the agent and printing the gateway address](/docs/studio-server-run.png)
+
+![supercharge-studio-server --help listing its options](/docs/studio-server-help.png)
+
 `--spawn-agent` runs `supercharge agent serve --bind 127.0.0.1:2419`. If `SUPERCHARGE_AGENT_SECRET` is empty, the server invents a secret for that process only. A later restart invents a new one, and an agent left behind from the previous process will reject it. Set a secret when you install the service. Any long random string is fine. Reuse it across restarts.
 
 ```bash

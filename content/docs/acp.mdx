@@ -42,6 +42,10 @@ The setup command adds a custom Supercharge agent to Zed's `agent_servers` setti
 
 If your provider is not configured, run `supercharge login` in a terminal, complete `/setup`, then start a new editor thread. Existing settings in `~/.supercharge/config.toml` are reused by the editor. The editor may also show authentication methods offered during ACP initialization. Provider availability depends on your configuration; an unconfigured provider produces a setup error rather than a usable session. See [Provider setup](/docs/setup).
 
+The setup command prints where it wrote the settings. This run used a throwaway home directory, so it wrote to a throwaway Zed settings file.
+
+![supercharge acp setup --editor zed writing the Zed settings file](/docs/cli-acp-setup.png)
+
 ### Other ACP clients
 
 Configure the client to spawn `supercharge` with arguments `agent`, `stdio`, and optionally shared flags before `stdio`. Let the client manage JSON-RPC framing, request IDs, notifications, and permission requests. Do not send human-readable terminal prompts to the stdio process.
@@ -68,6 +72,19 @@ supercharge --remote ws://127.0.0.1:2419/ws --secret YOUR_TOKEN
 ```
 
 `--remote` and `--secret` on the second command are **top-level client** flags; `serve --secret` is a **server** flag. Use `wss://` behind a properly secured TLS endpoint when connecting across networks. The default loopback bind is the safest choice for local clients. Reconnecting to a server is different from starting a new local stdio process; clients should load their saved session ID when resuming.
+
+<video
+  src="/docs/agent-serve.mp4"
+  poster="/docs/cli-agent-serve.png"
+  controls
+  playsInline
+  preload="none"
+  style={{ width: "100%", borderRadius: 12 }}
+>
+  A recording of supercharge agent serve starting and printing its address, secret, and WebSocket URL.
+</video>
+
+![supercharge agent serve printing its address, secret, and WebSocket URL](/docs/cli-agent-serve.png)
 
 ### HTTP inbox is separate
 
