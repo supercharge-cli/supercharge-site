@@ -1,10 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { CapabilityBrowser } from '@/components/capability-browser';
 import { WorkspaceControls } from '@/components/workspace-controls';
 import { WorkspaceOrbit } from '@/components/workspace-orbit';
 import { WalkthroughPlayer } from '@/components/walkthrough-player';
+import { StudioScrollDemo } from '@/components/studio-scroll-demo';
 import { StudioHero } from '@/components/studio-hero';
 import { useEffect, useRef, useState } from 'react';
 import { startupPrograms } from '@/components/home-content';
@@ -43,7 +45,7 @@ export default function HomePage() {
       }
     }, { threshold: 0, rootMargin: '0px 0px -48px 0px' });
     // Keep content visible before hydration and when navigating directly to a section.
-    root.current?.querySelectorAll(':scope > section:not(:first-child)').forEach(section => {
+    root.current?.querySelectorAll(':scope > section:not(:first-child):not([data-studio-demo])').forEach(section => {
       if (section.getBoundingClientRect().top > window.innerHeight) observer.observe(section);
     });
     const stopMotion = () => {
@@ -61,9 +63,10 @@ export default function HomePage() {
 
     <section className="programs wrap" aria-labelledby="startup-programs">
       <div className="program-heading"><h2 id="startup-programs">AI tools and credits provided by</h2><Link href="/donate">Support the project <ArrowUpRight size={13}/></Link></div>
-      <div className="program-logos">{startupPrograms.map(item => <a href={item.href} key={item.name} rel="sponsored" aria-label={`${item.name} — ${item.note}`}><img src={item.logo} alt="" className={item.wordmark ? 'wordmark' : ''}/>{!item.wordmark && <strong>{item.name}</strong>}<small>{item.note}</small></a>)}<a href="https://e2b.dev/startups" rel="sponsored" aria-label="E2B Startup Program"><img className="e2b-badge" src="/e2b/startup_badge-nameplate-outline-white.svg" alt="E2B Startup Program"/></a></div>
+      <div className="program-logos">{startupPrograms.map(item => <a href={item.href} key={item.name} rel="sponsored" aria-label={`${item.name} — ${item.note}`}><Image unoptimized src={item.logo} width={item.wordmark ? 110 : 24} height={24} alt="" className={item.wordmark ? 'wordmark' : ''}/>{!item.wordmark && <strong>{item.name}</strong>}<small>{item.note}</small></a>)}<a href="https://e2b.dev/startups" rel="sponsored" aria-label="E2B Startup Program"><Image unoptimized className="e2b-badge" width={150} height={48} src="/e2b/startup_badge-nameplate-outline-white.svg" alt="E2B Startup Program"/></a></div>
     </section>
     <WorkspaceOrbit/>
+    <StudioScrollDemo/>
 
     <section className="studio-workflow wrap" id="walkthrough">
       <div className="studio-section-copy"><span className="quiet-label">See it in practice</span><h2>A real repo.<br/>A real session.</h2><p>35 seconds inside the CLI. Follow the agent as it reads project files and finds its way around a codebase.</p><Link href="/docs/modes" className="text-button">Explore ways to use Supercharge <ArrowRight size={15}/></Link></div>
@@ -72,7 +75,7 @@ export default function HomePage() {
 
     <section className="phone-section wrap" id="mobile-gallery">
       <div className="studio-section-copy"><span className="quiet-label">Studio for Android</span><h2>Check in<br/>from your phone.</h2><p>Pair your phone with Studio to follow conversations, revisit chats, and switch projects. The agent keeps running on your computer.</p><div className="phone-controls" role="group" aria-label="Android screenshots">{['Conversation','Chat history','Projects'].map((label,i)=><button key={label} aria-pressed={phone===i} onClick={()=>setPhone(i)}>{label}<ArrowRight size={14}/></button>)}</div><a className="text-button" href={`${studioLatestDownload}/${androidUniversal.file}`}>Download Android <Download size={15}/></a></div>
-      <div className="phone-stage"><img className="phone-companion" loading="lazy" width="420" height="850" src={['/studio-phone-chats.png','/studio-phone-projects.png','/studio-phone-chat.png'][phone]} alt="" aria-hidden="true"/><div className="phone-stage-caption"><span>STUDIO MOBILE</span><span>Android</span></div><img key={phone} loading="lazy" width="420" height="850" src={['/studio-phone-chat.png','/studio-phone-chats.png','/studio-phone-projects.png'][phone]} alt={['Android agent conversation','Android chat history','Android project list'][phone]}/></div>
+      <div className="phone-stage"><Image unoptimized className="phone-companion" loading="lazy" width="420" height="850" src={['/studio-phone-chats.png','/studio-phone-projects.png','/studio-phone-chat.png'][phone]} alt="" aria-hidden="true"/><div className="phone-stage-caption"><span>STUDIO MOBILE</span><span>Android</span></div><Image unoptimized key={phone} loading="lazy" width="420" height="850" src={['/studio-phone-chat.png','/studio-phone-chats.png','/studio-phone-projects.png'][phone]} alt={['Android agent conversation','Android chat history','Android project list'][phone]}/></div>
     </section>
     <WorkspaceControls/>
     <CapabilityBrowser/>

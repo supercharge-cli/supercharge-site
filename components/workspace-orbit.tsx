@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Layers, RotateCcw } from 'lucide-react';
 
@@ -25,11 +26,11 @@ export function WorkspaceOrbit() {
   };
   return <section id="workflow" ref={root} className="workspace-orbit" data-assembled={assembled === null ? "auto" : String(assembled)} aria-labelledby="orbit-title">
     <header><span className="launch-eyebrow">BUILT AROUND YOUR REPOSITORY</span><h2 id="orbit-title">One workspace.<br/>Every step of the build.</h2><p>Give the agent context. Follow the changes.<br/>Keep your terminal and preview within reach.</p></header>
-    <div className="orbit-stage"><div className="orbit-path" aria-hidden="true"/><div className="orbit-mascot"><img src="/logo.png" alt="Supercharge mascot rendered in dots" onLoad={e=>paint(e.currentTarget)}/><canvas ref={canvas} aria-hidden="true"/></div>
-      <div className="orbit-card orbit-agent"><span>01 / AGENT</span><h3>Fix the session redirect.</h3><p>Read the handler. Propose a change.</p><code>+ return redirect('/sign-in');</code></div>
+    <div className="orbit-stage"><div className="orbit-path" aria-hidden="true"/><div className="orbit-mascot"><Image unoptimized src="/logo.png" width={256} height={256} loading="eager" alt="Supercharge mascot rendered in dots" onLoad={e=>paint(e.currentTarget)}/><canvas ref={canvas} aria-hidden="true"/></div>
+      <div className="orbit-card orbit-agent"><span>01 / AGENT</span><h3>Fix the session redirect.</h3><p>Read the handler. Propose a change.</p><code>+ return redirect(&apos;/sign-in&apos;);</code></div>
       <div className="orbit-card orbit-terminal"><span>02 / TERMINAL</span><h3>Verify the change.</h3><code>$ npm test -- session</code><p className="orbit-success">✓ 3 tests passed</p></div>
       <div className="orbit-card orbit-browser"><span>03 / BROWSER</span><div className="browser-example"><span>Welcome back.</span><div>Email address</div><strong>Sign in <ArrowRight size={12}/></strong></div></div>
-      <img className="orbit-assembled" src="/studio-desktop.png" width="1920" height="1044" alt="Actual Studio interface bringing the workspace together" loading="lazy"/>
+      <Image unoptimized className="orbit-assembled" src="/studio-desktop.png" width="1920" height="1044" alt="Actual Studio interface bringing the workspace together" loading="lazy"/>
     </div><div className="orbit-caption"><span>Illustrative workflow · Actual Studio interface when assembled</span><button type="button" onClick={()=>setAssembled(!assembled)} aria-pressed={assembled === true}>{assembled?<RotateCcw size={14}/>:<Layers size={14}/>} {assembled?'Explore the layers':'Bring it together'}</button></div>
   </section>;
 }

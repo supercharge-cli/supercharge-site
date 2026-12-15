@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
@@ -15,7 +16,7 @@ export function SiteHeader() {
   return <header className="site-header" onKeyDown={e=>{if(e.key==='Escape'&&open){setOpen(false);menuButton.current?.focus();}}}>
     <a className="skip-link" href="#site-content">Skip to content</a>
     <div className="site-nav wrap">
-      <Link href="/" className="brand" aria-label="Supercharge home"><img src="/logo.png" width="30" height="30" alt="" />supercharge<span className="brand-period">.</span></Link>
+      <Link href="/" className="brand" aria-label="Supercharge home"><Image unoptimized src="/logo.png" width="30" height="30" alt="" />supercharge<span className="brand-period">.</span></Link>
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(l => <Link key={l.href} href={l.href} aria-current={pathname === l.href ? 'page' : undefined}>{l.label}</Link>)}</nav>
       <Link href="/download" className="button button-small nav-download">Download <ArrowUpRight size={15} /></Link>
       <button type="button" className="site-theme-toggle" aria-label="Toggle color theme" title="Toggle light / dark theme" onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}><Sun className="theme-sun" size={18}/><Moon className="theme-moon" size={18}/></button>

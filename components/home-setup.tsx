@@ -1,13 +1,15 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useDesktopPlatform } from './use-desktop-platform';
 import Link from 'next/link';
 import { ArrowUpRight, Download, Plus, ArrowRight } from 'lucide-react';
 import { InstallCommand } from './install-command';
 import { desktopDownloads, serverDownloads, studioLatestDownload, studioReleasePage } from '@/lib/studio-downloads';
 const platforms = ['macOS', 'Windows', 'Linux'] as const;
 export function HomeSetup() {
-  const [platform, setPlatform] = useState<typeof platforms[number]>('macOS');
-  useEffect(() => { const ua = navigator.userAgent; if (/Windows/i.test(ua)) setPlatform('Windows'); else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setPlatform('Linux'); }, []);
+  const detectedPlatform = useDesktopPlatform();
+  const [overriddenPlatform, setPlatform] = useState<typeof platforms[number]>();
+  const platform = overriddenPlatform ?? detectedPlatform;
   const downloads = desktopDownloads.filter(item => platform === 'Linux' ? /Linux|Debian|Fedora/.test(item.name) : item.name.startsWith(platform));
   return <section className="home-setup wrap" id="studio-downloads" aria-labelledby="setup-title">
     <div className="setup-heading"><div><span className="quiet-label">Get started</span><h2 id="setup-title">Your repository.<br/>Your next session.</h2></div><div><p>Install the CLI, connect your provider,<br/>then open your project in Studio.</p><div className="platform-switch" role="group" aria-label="Installation platform">{platforms.map(p => <button key={p} type="button" aria-pressed={p === platform} onClick={() => setPlatform(p)}>{p}</button>)}</div></div></div>

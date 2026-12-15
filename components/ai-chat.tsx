@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Sparkles, X, Bot, ArrowUp, Trash2, Maximize2, Copy, Check, ThumbsUp, ThumbsDown, Loader2, Search } from "lucide-react";
+import { Sparkles, X, ArrowUp, Trash2, Maximize2, Copy, Check, ThumbsUp, ThumbsDown, Search } from "lucide-react";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -116,7 +116,7 @@ export function AIChat() {
 
             const reader = response.body.getReader();
             const decoder = new TextDecoder();
-            let aiMsg = { role: "assistant", content: "", searchQuery, sources };
+            const aiMsg = { role: "assistant", content: "", searchQuery, sources };
 
             setMessages((prev) => [...prev, aiMsg]);
 
@@ -280,7 +280,7 @@ export function AIChat() {
                                             {m.searchQuery && (
                                                 <div className="flex items-center gap-2">
                                                     <Search className="w-3 h-3" />
-                                                    <span>Searching for <span className="text-zinc-400">"{m.searchQuery}"</span></span>
+                                                    <span>Searching for <span className="text-zinc-400">&quot;{m.searchQuery}&quot;</span></span>
                                                 </div>
                                             )}
 
@@ -322,6 +322,8 @@ export function AIChat() {
                                         h3: ({ children }) => <h3 className="font-bold text-sm mb-1 mt-2">{children}</h3>,
                                         blockquote: ({ children }) => <blockquote className="border-l-2 border-zinc-600 pl-3 italic my-2">{children}</blockquote>,
                                         code: ({ node, className, children, ...props }) => {
+                                            // The syntax-tree node isn't a DOM attribute.
+                                            void node;
                                             const match = /language-(\w+)/.exec(className || '')
                                             const isInline = !match && !String(children).includes('\n')
 

@@ -1,20 +1,22 @@
 import { restore } from '@orama/plugin-data-persistence';
-import { search } from '@orama/orama';
+import { search, type Orama } from '@orama/orama';
 import fs from 'fs';
 import path from 'path';
 import { extraKeywords, pullTokens } from '@/lib/docs-keywords.mjs';
 
 // Load the index once into memory
 const INDEX_PATH = path.join(process.cwd(), 'public', 'search-index.json');
-let oramaDB: any = null;
+type DocsIndex = Orama<{ title: 'string'; url: 'string'; keywords: 'string'; content: 'string' }>;
+type ChatMessage = { role: string; content: string };
+let oramaDB: DocsIndex | null = null;
 
 async function getOramaDB() {
     if (oramaDB) return oramaDB;
     try {
         const data = fs.readFileSync(INDEX_PATH, 'utf-8');
-        oramaDB = await restore('json', data);
+        oramaDB = await restore<DocsIndex>('json', data);
         return oramaDB;
-    } catch (e) {
+    } catch {
         console.error("❌ Orama index not found. Did you run 'npm run build:index'?");
         return null;
     }
@@ -24,7 +26,7 @@ async function getOramaDB() {
 getOramaDB();
 
 export async function POST(req: Request) {
-    const { messages } = await req.json();
+    const { messages }: { messages: ChatMessage[] } = await req.json();
     const lastMessage = messages[messages.length - 1].content;
 
     // RAG Retrieval (parallel with nothing - just fast)
@@ -59,8 +61,8 @@ export async function POST(req: Request) {
             .map((h) => `[${h.document.title}]: ${h.document.content}`)
             .join("\n\n");
         sourcesPayload = searchResult.hits.map((h) => ({
-            title: h.document.title as string,
-            url: h.document.url as string
+            title: h.document.title,
+            url: h.document.url
         }));
     }
 
@@ -74,7 +76,7 @@ Rules: If info not in context, say so. Add 📚 References section with markdown
 
     const apiMessages = [
         { role: "system", content: systemPrompt },
-        ...messages.slice(-6).map((m: any) => ({ role: m.role, content: m.content }))
+        ...messages.slice(-6).map((m) => ({ role: m.role, content: m.content }))
     ];
 
     // Direct OpenAI-compatible API call (faster than LangChain)

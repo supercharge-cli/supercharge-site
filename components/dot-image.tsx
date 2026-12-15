@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 
 /** Render the existing product image as a dot matrix without replacing its source. */
@@ -36,7 +37,7 @@ export function DotImage({ src, alt, width, height }: { src: string; alt: string
     setReady(true);
   };
   return <div className={`dot-image ${ready && !original ? 'dot-image-active' : ''}`}>
-    <img src={src} alt={alt} width={width} height={height} loading="lazy" onLoad={event => render(event.currentTarget)} />
+    <Image unoptimized src={src} alt={alt} width={width} height={height} loading="lazy" onLoad={event => render(event.currentTarget)} />
     <canvas ref={canvas} aria-hidden="true" />
     {ready && <button type="button" className="dot-image-toggle" aria-pressed={original} onClick={() => setOriginal(!original)}>{original ? 'Dot view' : 'Original image'} <span aria-hidden="true">↗</span></button>}
   </div>;
